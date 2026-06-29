@@ -1,6 +1,6 @@
 # VisuMatch HDR
  Windows 下的 HDR 目视校色工具 —— a visual HDR color-matching tool for Windows
-<img width="1467" height="1061" alt="image" src="https://github.com/user-attachments/assets/a88b193f-c4c2-4b87-89b0-f3e44b899552" />
+<img width="1470" height="1060" alt="image" src="https://github.com/user-attachments/assets/6ea052f6-0355-4b32-9ae8-fe4c74b9256c" />
 
 针对当前多数显示器开启 HDR 后 OSD 菜单被锁定、无法调节色温的痛点，我做了这款工具。它能在 HDR 模式下生成并加载自定义校色文件，让用户在无需专业校色仪器的情况下，仅凭肉眼即可对显示器的白平衡与色彩饱和度进行调整。
 
