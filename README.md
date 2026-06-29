@@ -1,14 +1,13 @@
 # VisuMatch HDR
-
-VisuMatch HDR —— Windows 11 下的 HDR 目视校色工具 —— a visual HDR color-matching tool for Windows
+ Windows 下的 HDR 目视校色工具 —— a visual HDR color-matching tool for Windows
 
 针对当前多数显示器开启 HDR 后 OSD 菜单被锁定、无法调节色温的痛点，我做了这款工具。它能在 HDR 模式下生成并加载自定义校色文件，让用户在无需专业校色仪器的情况下，仅凭肉眼即可对显示器的白平衡与色彩饱和度进行调整。
 
 ## 功能
 
 - **亮度信息**：设置最小亮度（黑位）、峰值亮度（10% 窗口）、全屏亮度（100% 窗口）作为 HDR 元数据
-- **全局白平衡 & 饱和度**：R/G/B 增益、全局饱和度、R/G/B 独立饱和度，基于 BT.2020 基底计算 3x3 XYZ 调整矩阵
-- **灰阶曲线拟合**：在 0-1023 灰阶范围内添加任意控制点，使用 PCHIP 单调三次插值生成平滑无过冲的 1D LUT 曲线
+- **全局白平衡 & 饱和度**：可单独调整 R/G/B 增益、全局饱和度、R/G/B 独立饱和度
+- **灰阶曲线**：在 0-1023 灰阶范围内添加任意控制点，生成平滑的校准曲线
 - **实时预览**：生成临时 ICC 并立即应用到选中显示器，方便的随时调整色彩配置。
 - **保存 ICC**：满意后可保存为独立 ICC 文件，并可选应用为系统默认配置文件
 
@@ -16,7 +15,7 @@ VisuMatch HDR —— Windows 11 下的 HDR 目视校色工具 —— a visual HD
 
 - 建议win11 > 22h2
 - Python 3.x
-- 仅需第三方库：`numpy`、`customtkinter`
+- 第三方库：`numpy`、`customtkinter`
 
 ## 安装依赖
 
@@ -80,18 +79,17 @@ VisuMatch_HDR/
 ---
 
 # VisuMatch HDR
-
-VisuMatch HDR —— Windows 11 下的 HDR 目视校色工具 —— a visual HDR color-matching tool for Windows
+Windows 下的 HDR 目视校色工具 —— a visual HDR color-matching tool for Windows
 
 Most monitors lock their OSD menus when HDR is enabled, making it impossible to adjust color temperature. This tool addresses that by generating and loading a custom color profile under HDR mode, letting you adjust white balance and color saturation by eye — no calibration instrument required.
 
 ## Features
 
 - **Luminance Info**: set minimum luminance (black level), peak luminance (10% window), and full-screen luminance (100% window) as HDR metadata
-- **Global White Balance & Saturation**: R/G/B gains, global saturation, and per-channel R/G/B saturation, computing a 3x3 XYZ adjustment matrix based on the BT.2020 base
-- **Grayscale Curve Fitting**: add arbitrary control points across the 0-1023 grayscale range; PCHIP monotonic cubic interpolation produces a smooth 1D LUT curve without overshoot
+- **Global White Balance & Saturation**: adjustable R/G/B gains, global saturation, and per-channel R/G/B saturation
+- **Grayscale Curve**: add arbitrary control points across the 0-1023 grayscale range to generate a smooth calibration curve
 - **Real-time Preview**: generate a temporary ICC profile and apply it to the selected display instantly, so you can tweak the color profile on the fly
-- **Export ICC**: once satisfied, export to a standalone ICC file, optionally applying it as the system default profile
+- **Save ICC**: once satisfied, save to a standalone ICC file, optionally applying it as the system default profile
 
 ## Requirements
 

@@ -1,4 +1,4 @@
-# VisuMatch HDR — 基于 PCHIP 曲线拟合的 HDR 目视色彩匹配工具
+# VisuMatch HDR — Windows 下的 HDR 目视校色工具
 # 衍生自 rwhc 项目 (https://github.com/forbxy/rwhc)，遵循 AGPL-3.0 许可证
 
 """VisuMatch HDR 应用入口。
