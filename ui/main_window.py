@@ -608,7 +608,9 @@ class MainWindow(ctk.CTk):
             params = self._collect_params()
             monitor_key = self.monitor_var.get()
             if self.session.save(path, params, monitor_key, self.icc_set_var.get()):
-                messagebox.showinfo(_("成功"), _("ICC 已导出并应用为默认配置文件"))
+                # 提示文案根据是否勾选「应用为默认」二选一
+                msg = _("ICC 已导出并应用为默认配置文件") if self.icc_set_var.get() else _("ICC 已导出")
+                messagebox.showinfo(_("成功"), msg)
                 # 保存后重置预览按钮状态（save 内部已 clean_preview）
                 if self._previewing:
                     self._previewing = False

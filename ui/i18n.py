@@ -64,6 +64,7 @@ TRANSLATIONS = {
         # 其他
         "成功": "Success",
         "ICC 已导出并应用为默认配置文件": "ICC exported and applied as default profile",
+        "ICC 已导出": "ICC exported",
         "错误": "Error",
         "保存 ICC 文件失败，请查看日志": "Failed to export ICC file, please check the logs",
         "生成预览失败，请查看日志": "Failed to generate preview, please check the logs",
