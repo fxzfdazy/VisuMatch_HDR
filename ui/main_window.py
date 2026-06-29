@@ -23,7 +23,8 @@ from ui.theme import (
     COLOR_PREVIEW_ACTIVE, COLOR_PREVIEW_HOVER,
     COLOR_SUCCESS, COLOR_SUCCESS_HOVER,
     COLOR_BTN_IDLE, COLOR_BTN_IDLE_HOVER,
-    COLOR_TEXT_SECONDARY, COLOR_HINT
+    COLOR_TEXT_SECONDARY, COLOR_HINT,
+    APP_VERSION
 )
 from ui.components import SliderRow, SectionCard, FreezeOverlay, DisplayItem
 from core.display_manager import DisplayManager
@@ -158,18 +159,25 @@ class MainWindow(ctk.CTk):
         border = ctk.CTkFrame(sidebar, width=1, fg_color=COLOR_BORDER)
         border.pack(side="right", fill="y")
 
-        # --- 标题（标题文字 + GitHub 跳转图标并排）---
-        title_row = ctk.CTkFrame(sidebar, fg_color="transparent")
-        title_row.pack(pady=(15, 5), padx=15, anchor="w")
-        ctk.CTkLabel(title_row, text="VisuMatch HDR", font=UI_FONT_TITLE,
-                     text_color=COLOR_ACCENT).pack(side="left")
+        # --- 标题区（标题一行；版本号 + GitHub 图标下一行并列）---
+        # 第一行：标题
+        ctk.CTkLabel(sidebar, text="VisuMatch HDR", font=UI_FONT_TITLE,
+                     text_color=COLOR_ACCENT).pack(pady=(15, 0), padx=15, anchor="w")
+
+        # 第二行：版本号 + GitHub 图标按钮并列
+        version_row = ctk.CTkFrame(sidebar, fg_color="transparent")
+        version_row.pack(pady=(2, 5), padx=15, anchor="w")
+
+        # 版本号（小字体灰色，不抢眼）
+        ctk.CTkLabel(version_row, text=APP_VERSION, font=UI_FONT_SMALL,
+                     text_color=COLOR_TEXT_SECONDARY).pack(side="left")
 
         # GitHub 图标按钮（侧边栏白底，用黑色 logo；点击跳转项目仓库）
         gh_icon_path = os.path.join(
             self._base_dir, "data", "GitHub_Invertocat_Black_Clearspace.png")
         gh_img = ctk.CTkImage(light_image=Image.open(gh_icon_path), size=(20, 20))
         self.btn_github = ctk.CTkButton(
-            title_row, text="", image=gh_img, command=self._on_github_click,
+            version_row, text="", image=gh_img, command=self._on_github_click,
             width=24, height=24, fg_color="transparent",
             border_width=0, cursor="hand2"
         )

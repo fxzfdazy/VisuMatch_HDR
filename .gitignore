@@ -13,3 +13,6 @@ venv/
 build/
 dist/
 *.spec
+
+# 本地维护的修改日志
+docs/CHANGELOG.md

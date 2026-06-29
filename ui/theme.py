@@ -111,6 +111,9 @@ COLOR_SDR_BANNER_BG = "#C42B1C"    # SDR 提醒红色背景
 COLOR_SEPARATOR = "#E5E5E5"         # 分隔线
 COLOR_HINT = "#616161"              # 提示文字
 
+# === 应用版本号 ===
+APP_VERSION = "v1.1.0"  # 发版时手动更新
+
 # === 布局常量 ===
 WINDOW_SIZE = "980x680"
 SIDEBAR_WIDTH = 200
