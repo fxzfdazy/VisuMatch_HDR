@@ -18,9 +18,9 @@ TRANSLATIONS = {
         "灰阶曲线": "Grayscale Curve",
 
         # 滑块标签
-        "最小亮度 (黑位):": "Min luminance (black):",
-        "峰值亮度 (10%):": "Peak luminance (10%):",
-        "全屏亮度 (100%):": "Full-frame luminance (100%):",
+        "最低亮度 nit:": "Minimum Luminance nit:",
+        "峰值亮度 nit:": "Peak Luminance nit:",
+        "全屏亮度 nit:": "Full-screen Luminance nit:",
         "红色增益:": "Red Gain:",
         "绿色增益:": "Green Gain:",
         "蓝色增益:": "Blue Gain:",

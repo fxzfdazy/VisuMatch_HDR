@@ -309,11 +309,11 @@ class MainWindow(ctk.CTk):
         card_bright = SectionCard(main, _("亮度信息"))
         card_bright.grid(row=0, column=0, padx=main_padding, pady=main_padding, sticky="nsew")
 
-        self._add_slider_row(card_bright.content, _("最小亮度 (黑位):"),
+        self._add_slider_row(card_bright.content, _("最低亮度 nit:"),
                              self.min_nits, 0, 0.5, 0.0001)
-        self._add_slider_row(card_bright.content, _("峰值亮度 (10%):"),
+        self._add_slider_row(card_bright.content, _("峰值亮度 nit:"),
                              self.peak_nits, 100, 4000, 1.0)
-        self._add_slider_row(card_bright.content, _("全屏亮度 (100%):"),
+        self._add_slider_row(card_bright.content, _("全屏亮度 nit:"),
                              self.max_frame_nits, 100, 1500, 1.0)
 
         # --- 模块 2: 白平衡 (右上 row=0, col=1) ---
