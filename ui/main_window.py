@@ -4,8 +4,10 @@ import os
 import sys
 import copy
 import ctypes
+import webbrowser
 import tkinter as tk
 from tkinter import simpledialog, messagebox, filedialog
+from PIL import Image
 
 import customtkinter as ctk
 
@@ -75,6 +77,7 @@ class MainWindow(ctk.CTk):
         '''加载基础 ICC 文件并初始化 MHC2。'''
         project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         base_dir = getattr(sys, "_MEIPASS", project_root)
+        self._base_dir = base_dir  # 资源根目录，供图标等其它资源加载复用
         self.icc_handle = ICCProfile(os.path.join(base_dir, "data", "hdr_empty.icc"))
         self.icc_data = self.icc_handle.read_all()
         self.MHC2 = copy.deepcopy(self.icc_data["MHC2"])
@@ -155,9 +158,22 @@ class MainWindow(ctk.CTk):
         border = ctk.CTkFrame(sidebar, width=1, fg_color=COLOR_BORDER)
         border.pack(side="right", fill="y")
 
-        # --- 标题 ---
-        ctk.CTkLabel(sidebar, text="VisuMatch HDR", font=UI_FONT_TITLE,
-                     text_color=COLOR_ACCENT).pack(pady=(15, 5), padx=15, anchor="w")
+        # --- 标题（标题文字 + GitHub 跳转图标并排）---
+        title_row = ctk.CTkFrame(sidebar, fg_color="transparent")
+        title_row.pack(pady=(15, 5), padx=15, anchor="w")
+        ctk.CTkLabel(title_row, text="VisuMatch HDR", font=UI_FONT_TITLE,
+                     text_color=COLOR_ACCENT).pack(side="left")
+
+        # GitHub 图标按钮（侧边栏白底，用黑色 logo；点击跳转项目仓库）
+        gh_icon_path = os.path.join(
+            self._base_dir, "data", "GitHub_Invertocat_Black_Clearspace.png")
+        gh_img = ctk.CTkImage(light_image=Image.open(gh_icon_path), size=(20, 20))
+        self.btn_github = ctk.CTkButton(
+            title_row, text="", image=gh_img, command=self._on_github_click,
+            width=24, height=24, fg_color="transparent",
+            border_width=0, cursor="hand2"
+        )
+        self.btn_github.pack(side="left", padx=(8, 0))
 
         # 分隔线
         ctk.CTkFrame(sidebar, height=1, fg_color=COLOR_BORDER).pack(
@@ -599,6 +615,10 @@ class MainWindow(ctk.CTk):
                     self._set_cancel_preview_active(False)
             else:
                 messagebox.showerror(_("错误"), _("保存 ICC 文件失败，请查看日志"))
+
+    def _on_github_click(self):
+        '''点击 GitHub 图标按钮，在默认浏览器打开项目仓库。'''
+        webbrowser.open("https://github.com/fxzfdazy/VisuMatch_HDR")
 
     # === 显示器/语言切换 ===
 
