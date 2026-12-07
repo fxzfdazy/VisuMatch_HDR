@@ -25,6 +25,19 @@ _BT2020_TO_XYZ = np.array([
 _XYZ_TO_BT2020 = np.linalg.inv(_BT2020_TO_XYZ)
 _BT2020_LUMA = _BT2020_TO_XYZ[1]  # (Lr, Lg, Lb) 与 XYZ Y 行严格一致
 
+# 标准 ITU-R BT.2020 线性 YCbCr 基变换与原色色度方向（供亮度守恒 2D 饱和度投影使用）
+_Lr, _Lg, _Lb = _BT2020_LUMA
+_BT2020_TO_YCBCR = np.array([
+    [_Lr, _Lg, _Lb],
+    [-_Lr / (2.0 * (1.0 - _Lb)), -_Lg / (2.0 * (1.0 - _Lb)), 0.5],
+    [0.5, -_Lg / (2.0 * (1.0 - _Lr)), -_Lb / (2.0 * (1.0 - _Lr))],
+], dtype=float)
+_YCBCR_TO_BT2020 = np.linalg.inv(_BT2020_TO_YCBCR)
+# R/G/B 三原色在 (Cb, Cr) 平面上的单位方向向量及其 Moore-Penrose 伪逆
+_primary_chroma = _BT2020_TO_YCBCR[1:, :].T  # shape (3, 2)
+_YCBCR_PRIMARY_U = _primary_chroma / np.linalg.norm(_primary_chroma, axis=1, keepdims=True)
+_YCBCR_PRIMARY_PINV = np.linalg.pinv(_YCBCR_PRIMARY_U)  # shape (2, 3)
+
 
 def pq_decode(pq):
     """PQ 码值 [0,1] → 线性光 [0,1]（相对 10000nit 峰值）"""
@@ -124,36 +137,24 @@ class PchipInterpolator:
 
 
 def _build_saturation_matrix_rgb(global_sat, r_sat, g_sat, b_sat):
-    """构建线性 BT.2020 RGB 空间的分通道饱和度矩阵（严格锁死 D65 白点）。
+    """构建线性 BT.2020 RGB 空间的亮度守恒分通道饱和度矩阵。
 
-    将 R/G/B 三原色分别沿「白点 ↔ 原色」恒色相线缩放并求解白点守恒列权：
-    - sr == sg == sb 时退化为经典亮度守恒全局饱和度矩阵（含全 0 灰度）；
-    - 分通道独立调节时，仅改变对应原色饱和度，不偏移白点也不污染其余原色色度。
+    在标准 BT.2020 线性 YCbCr 色度平面内，对 R/G/B 三原色方向做最小二乘 2×2 线性投影：
+    - 严格锁死 D65 白点 (1, 1, 1) 与全色域亮度 Y（避免单通道调节时明度暴涨或压暗其余原色）；
+    - 被调原色沿「白点 ↔ 原色」严格恒色相收放，无奇异点（支持单通道归零）；
+    - sr == sg == sb 时严格退化为经典 BT.2020 亮度守恒全局饱和度矩阵。
     """
-    Lr, Lg, Lb = _BT2020_LUMA
-    sr = max(0.0, float(global_sat) * float(r_sat))
-    sg = max(0.0, float(global_sat) * float(g_sat))
-    sb = max(0.0, float(global_sat) * float(b_sat))
-
-    # 全零直接返回标准 BT.2020 灰度矩阵
-    if sr < 1e-6 and sg < 1e-6 and sb < 1e-6:
-        return np.array([[Lr, Lg, Lb], [Lr, Lg, Lb], [Lr, Lg, Lb]], dtype=float)
-
-    # 非全零时避免单通道归零导致其余通道列权塌缩为 0
-    sr_eff = max(sr, 0.02)
-    sg_eff = max(sg, 0.02)
-    sb_eff = max(sb, 0.02)
-
-    # 每列为对应原色沿白点方向缩放后的目标向量（保持该原色主波长与初始亮度）
-    P = np.array([
-        [Lr + sr_eff * (1.0 - Lr), Lg * (1.0 - sg_eff),      Lb * (1.0 - sb_eff)],
-        [Lr * (1.0 - sr_eff),      Lg + sg_eff * (1.0 - Lg), Lb * (1.0 - sb_eff)],
-        [Lr * (1.0 - sr_eff),      Lg * (1.0 - sg_eff),      Lb + sb_eff * (1.0 - Lb)],
+    s = np.array([
+        max(0.0, float(global_sat) * float(r_sat)),
+        max(0.0, float(global_sat) * float(g_sat)),
+        max(0.0, float(global_sat) * float(b_sat)),
     ], dtype=float)
 
-    # 求解列缩放权重 w，使 M @ [1, 1, 1]^T == [1, 1, 1]^T（D65 白点严格不变）
-    w = np.linalg.solve(P, np.ones(3, dtype=float))
-    return P * w
+    # 求解 2×2 色度变换 A，使 A @ u_i ≈ s_i * u_i（在 Y 轴保持 1.0 不变）
+    A = (_YCBCR_PRIMARY_PINV @ (s[:, None] * _YCBCR_PRIMARY_U)).T
+    M_ycbcr = np.eye(3, dtype=float)
+    M_ycbcr[1:, 1:] = A
+    return _YCBCR_TO_BT2020 @ M_ycbcr @ _BT2020_TO_YCBCR
 
 
 def compute_adjustment_matrix(gains, sats, base_matrix):

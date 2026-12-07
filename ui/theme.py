@@ -140,7 +140,7 @@ UI_FONT_BADGE = ("Microsoft YaHei UI", 11, "bold")
 UI_FONT_MODULE_TITLE = ("Microsoft YaHei UI", 14, "bold")
 
 # === 应用版本号 ===
-APP_VERSION = "v1.2.0"  # 发版时手动更新
+APP_VERSION = "v1.2.1"  # 发版时手动更新
 
 # === 布局常量 ===
 WINDOW_SIZE = "1020x710"

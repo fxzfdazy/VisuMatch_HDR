@@ -35,7 +35,7 @@ pip install -r requirements.txt
 2. 左下角可切换主题（自动 / 浅色 / 深色）与语言（中文 / English）
 3. 在顶部「亮度信息」填写显示器 HDR 亮度元数据（0–10000 nit）
 4. 调整「白平衡」滑块调整色温，建议用身边的手机或平板白场作为参考
-5. 如果显示器有明显过饱和可调整「饱和度」滑块进行修正：整体偏艳优先调「全局」，单色偏艳再微调 R/G/B（注：受 Windows MHC2 仅支持 3×3 线性矩阵限制，绿通道亮度权重最高，调 G 时对整体观感影响会比 R/B 更明显，属正常现象）
+5. 如果显示器有明显过饱和可调整「饱和度」滑块进行修正：整体偏艳优先调「全局」，单色偏艳再微调 R/G/B（注：采用亮度守恒的 2D 色度投影，严格锁死白点与画面亮度；受 Windows MHC2 仅支持 3×3 线性矩阵限制，单通道调节时另两通道会有极轻微的几何联动，属正常现象）
 6. 「灰阶曲线」默认停用，仅在显示器灰平衡不佳时打开「启用曲线」开关调整
 7. 点击「预览」实时查看效果
 8. 不满意可直接调整数值再次点击「更新预览」，或点击「取消预览」恢复默认状态
@@ -116,7 +116,7 @@ Run from the command line: `python visumatch_hdr.py`
 2. Switch Theme (Auto / Light / Dark) and Language (中文 / English) at the bottom-left
 3. Enter your display's HDR luminance metadata in "Luminance Info" (0–10000 nit)
 4. Adjust the "White Balance" sliders to tune color temperature — a phone or tablet white screen nearby makes a good reference
-5. If the display looks obviously oversaturated, use the "Saturation" sliders to correct it: start with "Global" for overall oversaturation, then fine-tune R/G/B if a single primary stands out (note: because Windows MHC2 uses a 3×3 linear matrix rather than a 3D LUT and green carries the highest luminance weight, adjusting G has a noticeably broader visual impact than R/B, which is expected)
+5. If the display looks obviously oversaturated, use the "Saturation" sliders to correct it: start with "Global" for overall oversaturation, then fine-tune R/G/B if a single primary stands out (note: uses luminance-preserving 2D chromaticity projection that locks both white point and luminance; because Windows MHC2 uses a 3×3 linear matrix rather than a 3D LUT, adjusting one channel introduces slight geometric coupling on the other two, which is expected)
 6. "Grayscale Curve" is disabled by default — toggle "Enable Curve" only if your display needs gray balance correction
 7. Click "Preview" to see the effect in real time
 8. Not satisfied? Adjust the values and click "Update Preview", or click "Cancel Preview" to restore the default state
