@@ -1,18 +1,23 @@
+# Python
 __pycache__/
 *.pyc
 *.pyo
-logs/
-*.log
 .venv/
 venv/
+
+# Logs
+logs/
+*.log
+
+# IDE & Local Tools
 .idea/
 .vscode/
 .trae/
+.screenshots/
+.uploads/
+temp/
 
 # PyInstaller
 build/
 dist/
 *.spec
-
-# 本地维护的修改日志
-docs/CHANGELOG.md

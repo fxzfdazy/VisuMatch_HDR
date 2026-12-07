@@ -57,7 +57,12 @@ class ICCProfile:
         # tag = tag.upper()
         block = bytearray(b'XYZ ' + b'\x00\x00\x00\x00')
         for x, y, z in values:
-            block += struct.pack('>iii', int(x * 65536), int(y * 65536), int(z * 65536))
+            block += struct.pack(
+                '>iii',
+                int(round(x * 65536)),
+                int(round(y * 65536)),
+                int(round(z * 65536)),
+            )
         self.write_tag(tag, block)
     
     def read_textType(self, tag):
